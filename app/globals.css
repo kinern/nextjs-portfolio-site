@@ -1,9 +1,49 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
+
+@layer base {
+  h1 {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl;
+  }
+  h2 {
+    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  }
+  h3 {
+    @apply text-xl font-semibold sm:text-2xl;
+  }
+  h4 {
+    @apply text-lg font-semibold;
+  }
+  p {
+    @apply leading-relaxed;
+  }
+
+  input,
+  textarea {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20;
+  }
+
+  button[type="submit"] {
+    @apply cursor-pointer rounded-lg bg-blue-600 px-6 py-2.5 font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600/50 disabled:opacity-50;
+  }
+}
+
+body {
+  font-family: var(--font-jakarta), sans-serif;
+  color: #222;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-fraunces), serif;
+  color: #222;
+}
+
 
 @theme inline {
   --color-background: var(--background);
@@ -22,5 +62,15 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+.footer-link, .header-link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover, .header-link:hover {
+  color: #ffffff; 
+}
+
+

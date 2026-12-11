@@ -1,69 +1,163 @@
 import Image from "next/image";
+import Footer from '@/components/Footer';
+import Header from '@/components/Header';
+import { FaLinkedin, FaInstagram, FaDribbble, FaGithub } from 'react-icons/fa';
+import CaseStudyCard from '@/components/CaseStudyCard';
+
+
+const projects = [
+    {
+      slug: 'legato',
+      title: 'Legato — Livestreaming Platform',
+      description:
+        'Engineered multilingual UI components and backend video-processing pipelines for a global musician and virtual concert platform.',
+    },
+    {
+      slug: 'marathon-platform',
+      title: 'Racing Event & Athlete Training Platform',
+      description:
+        'Built responsive race-discovery search filters and core UI interfaces for a nationwide running platform.',
+    },
+    {
+      slug: 'hearing-room',
+      title: 'The Hearing Room',
+      description:
+        'Prototyped the UI and built a web application showcasing an interactive machine learning experience during a collaborative hackathon sprint.',
+    },
+    {
+      slug: 'jtrack',
+      title: 'JTrack',
+      description:
+        'Designed and developed custom data visualizations and workout-logging flows for an Android fitness tracking app.',
+    },
+    {
+      slug: 'psp-projects#psp-pilot',
+      title: 'PSP Pilot',
+      description:
+        'Developed workflow dashboards and backend architecture for an internal business-launch and operations portal.',
+    },
+    {
+      slug: 'psp-projects#helpdesk',
+      title: 'HelpDesk',
+      description:
+        'Built ticket-tracking interfaces and responsive UI features to streamline client-support communication.',
+    },
+    {
+      slug: 'psp-projects#bloguru',
+      title: 'Bloguru',
+      description:
+        'Implemented video upload and processing features alongside modernized email notifications for an English–Japanese blogging community.',
+    },
+];
+
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      <Header />
+      <div className="titleBlock bg-[url('/images/seattle-scott-horn-unsplash.jpg')] bg-cover bg-center h-96 w-full" style={{display:"flex", alignItems:"center", justifyContent:"center", backgroundColor:"#bed0ed", width:"100%", minHeight:"100vh"}}>
+        <div style={{backgroundColor:"rgba(255,255,255,0.5)", width:"100%", textAlign:"center", padding:"36px", margin:"24px 0px 24px 0px"}}>
+          <h1 style={{margin:"0 0 24px 0"}}>Natalie Kiner</h1>
+          <h2 style={{color:"#555"}}>Software Engineer & Illustrator</h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+      <div className="introBlock" style={{display:"flex", alignItems:"center", justifyContent:"center", backgroundColor:"#faecdc", width:"100%", minHeight:"100vh"}}>
+        <div style={{display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"center"}}>
+          <div style={{minWidth:"200px"}}>
+          <Image 
+            src="/images/portfolio-portrait.svg" 
+            alt="Portfolio Image" 
+            width={300} 
+            height={300} 
+            style={{margin:"24px"}}
+          />
+          </div>
+          <div style={{maxWidth:"600px"}}>
+            <p>Hi! My name is Natalie Kiner and I am a Web Developer located in the Pacific Northwest. I have worked on a number of applications, including the blogging hub Bloguru and the CRM suite PSP Pilot.
+            <br />
+            I enjoy working with the latest technologies and have a number of personal projects.
+            <br />
+            Outside the tech world, I am passionate about art. I create line-art and watercolor illustrations. A glimpse of my art can be seen on Instagram.
+            </p>
+          </div>
         </div>
-      </main>
+      </div>
+      <div className="caseStudiesBlock" style={{display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", backgroundColor:"#bed0ed", width:"100%", minHeight:"100vh"}}>
+        
+        <div style={{margin:"60px 12px"}}>
+          <div style={{textAlign:"center", padding:"24px", margin:"36px 0 36px 0"}}>
+            <h1>Case Studies</h1>
+          </div>
+          <section style={{maxWidth:"1270px"}} className="grid grid-cols-1 gap-8 md:grid-cols-2" >
+          {projects.map((project) => (
+            <CaseStudyCard key={project.slug} {...project} />
+          ))}
+          </section>
+        </div>
+
+      </div>
+      <div className="getInTouchBlock" style={{display:"flex", alignItems:"center", justifyContent:"center", backgroundColor:"#faecdc", width:"100%", minHeight:"100vh"}}>
+          <div style={{textAlign:"center"}}>
+            <h1>Get In Touch</h1>
+            <h3>You can find me on these platforms</h3>
+            <div style={{margin:"24px 0", display:"flex", justifyContent:"space-between"}}>
+              <a 
+                href="https://linkedin.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin size={52} />
+              </a>
+
+              <a 
+                href="https://instagram.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Instagram"
+              >
+                <FaInstagram size={52} />
+              </a>
+
+              <a 
+                href="https://dribbble.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="Dribbble"
+              >
+                <FaDribbble size={52} />
+              </a>
+
+              <a 
+                href="https://github.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                aria-label="GitHub"
+              >
+                <FaGithub size={52} />
+              </a>
+            </div>
+          </div>
+      </div>
+      <div className="contactBlock" style={{display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", backgroundColor:"#bed0ed", width:"100%", minHeight:"100vh"}}>
+          <div>
+            <h1>Send A Message</h1>
+            <p>
+            If you have inquiries or would like to know more about my work, feel free to send me a message below!
+            <br /><br />
+            I can also be contacted through any of my social media profiles.
+            </p>
+          </div>
+          <div>
+            <form>
+            <input type="text" name="name" placeholder="Name"/>
+            <input type="text" name="email" placeholder="Email"/>
+            <textarea name="inqury" placeholder="Write your message here!"></textarea>
+            <button type="submit" name="send">Submit</button>
+            </form>
+          </div>
+      </div>
+      <Footer />
     </div>
   );
 }
