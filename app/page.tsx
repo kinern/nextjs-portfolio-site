@@ -4,6 +4,9 @@ import Header from '@/components/Header';
 import { FaLinkedin, FaInstagram, FaDribbble, FaGithub } from 'react-icons/fa';
 import CaseStudyCard from '@/components/CaseStudyCard';
 
+import portfolioPortrait from '../public/images/portfolio-portrait.svg';
+import seattleBg from '../public/images/seattle-scott-horn-unsplash.jpg';
+
 
 const projects = [
     {
@@ -55,7 +58,7 @@ export default function Home() {
   return (
     <div>
       <Header />
-      <div className="titleBlock bg-[url('/images/seattle-scott-horn-unsplash.jpg')] bg-cover bg-center h-96 w-full" style={{display:"flex", alignItems:"center", justifyContent:"center", backgroundColor:"#bed0ed", width:"100%", minHeight:"100vh"}}>
+      <div className="titleBlock bg-cover bg-center h-96 w-full" style={{backgroundImage: `url(${seattleBg.src})`, display:"flex", alignItems:"center", justifyContent:"center", backgroundColor:"#bed0ed", width:"100%", minHeight:"100vh"}}>
         <div style={{backgroundColor:"rgba(255,255,255,0.5)", width:"100%", textAlign:"center", padding:"36px", margin:"24px 0px 24px 0px"}}>
           <h1 style={{margin:"0 0 24px 0"}}>Natalie Kiner</h1>
           <h2 style={{color:"#555"}}>Software Engineer & Illustrator</h2>
@@ -65,7 +68,7 @@ export default function Home() {
         <div style={{display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"center"}}>
           <div style={{minWidth:"200px"}}>
           <Image 
-            src="/images/portfolio-portrait.svg" 
+            src={portfolioPortrait} 
             alt="Portfolio Image" 
             width={300} 
             height={300} 
